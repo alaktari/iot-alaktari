@@ -1,0 +1,19 @@
+
+# Provide stable internal network access to the application Pods.
+apiVersion: v1
+kind: Service
+metadata:
+  name: wil-playground
+  namespace: dev
+spec:
+  # Select Pods belonging to our application.
+  selector:
+    app: wil-playground
+
+  ports:
+    - protocol: TCP
+      port: 8888
+      targetPort: 8888
+
+  # Expose the application inside the Kubernetes cluster.
+  type: ClusterIP

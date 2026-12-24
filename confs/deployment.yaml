@@ -1,0 +1,26 @@
+
+# Deployment for Wil's Playground application.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wil-playground
+  namespace: dev
+spec:
+  replicas: 1
+
+  # Select the Pods managed by this Deployment.
+  selector:
+    matchLabels:
+      app: wil-playground
+
+  # Template used to create application Pods.
+  template:
+    metadata:
+      labels:
+        app: wil-playground
+    spec:
+      containers:
+        - name: playground
+          image: wil42/playground:v1
+          ports:
+            - containerPort: 8888
